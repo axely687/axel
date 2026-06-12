@@ -1,0 +1,221 @@
+:root {
+    --ov-green: #2ecc71;
+    --ov-dark-green: #1a5e3a;
+    --ov-black: #050505;
+    --ov-white: #f0f0f0;
+    --glitch-red: #ff0000;
+}
+
+@keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+}
+
+@keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+}
+
+@keyframes flicker {
+    0% { opacity: 0.8; }
+    5% { opacity: 0.2; }
+    10% { opacity: 0.8; }
+    100% { opacity: 1; }
+}
+
+@keyframes rec-pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', Courier, monospace;
+    background-color: var(--ov-black);
+    color: var(--ov-green);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* Night Vision Overlay */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.8) 100%);
+    pointer-events: none;
+    z-index: 1001;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: url('https://www.transparenttextures.com/patterns/stardust.png');
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: 1002;
+}
+
+.scanline {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 10px;
+    background: rgba(46, 204, 113, 0.1);
+    animation: scanline 8s linear infinite;
+    z-index: 1003;
+    pointer-events: none;
+}
+
+.rec-indicator {
+    position: fixed;
+    top: 30px;
+    left: 40px;
+    color: #ff0000;
+    font-weight: bold;
+    font-size: 1.5rem;
+    z-index: 1004;
+}
+
+.rec-dot {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    background: #ff0000;
+    border-radius: 50%;
+    margin-right: 10px;
+    animation: rec-pulse 1s infinite;
+}
+
+.battery-indicator {
+    position: fixed;
+    top: 30px;
+    right: 40px;
+    border: 2px solid var(--ov-green);
+    width: 60px;
+    height: 30px;
+    padding: 2px;
+    z-index: 1004;
+}
+
+.battery-level {
+    width: 70%;
+    height: 100%;
+    background: var(--ov-green);
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+header {
+    padding: 50px 0;
+    border-bottom: 1px solid var(--ov-dark-green);
+}
+
+.logo {
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: 5px;
+    text-align: center;
+    animation: flicker 4s infinite;
+}
+
+.section {
+    padding: 80px 0;
+    border-bottom: 1px solid var(--ov-dark-green);
+}
+
+h2 {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    border-left: 5px solid var(--ov-green);
+    padding-left: 15px;
+}
+
+.card {
+    background: rgba(46, 204, 113, 0.05);
+    border: 1px solid var(--ov-dark-green);
+    padding: 30px;
+}
+
+.social-links {
+    margin-top: 30px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.social-link {
+    color: var(--ov-green);
+    text-decoration: none;
+    border: 1px solid var(--ov-green);
+    padding: 10px 20px;
+    transition: 0.3s;
+}
+
+.social-link:hover {
+    background: var(--ov-green);
+    color: var(--ov-black);
+    animation: glitch 0.2s infinite;
+}
+
+/* Mini Game Styles */
+#game-container {
+    margin-top: 40px;
+    width: 100%;
+    height: 400px;
+    background: #000;
+    border: 2px solid var(--ov-dark-green);
+    position: relative;
+    overflow: hidden;
+    cursor: crosshair;
+}
+
+#player {
+    width: 20px;
+    height: 20px;
+    background: var(--ov-green);
+    position: absolute;
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--ov-green);
+    pointer-events: none;
+}
+
+#enemy {
+    width: 30px;
+    height: 30px;
+    background: #ff0000;
+    position: absolute;
+    border-radius: 5px;
+    box-shadow: 0 0 20px #ff0000;
+    display: none;
+}
+
+.game-msg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 10;
+}
+
+footer {
+    padding: 50px 0;
+    text-align: center;
+    font-size: 0.8rem;
+    opacity: 0.5;
+}
